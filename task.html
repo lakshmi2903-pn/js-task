@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Task no 1:Check whether a number is positive, negative, or zero.</h1>
+    <p id="task1"></p>
+    <script>
+        let num = 10;
+        let result = "";
+        if (num > 0) {
+            result = `The given number of ${num} is positive`;
+        }
+        else if (num < 0) {
+            result = `The given number of ${num} is negative`;
+        }
+        else {
+            result = `The given number  of ${num} is zero`;
+        }
+        document.getElementById("task1").innerText = result;
+    </script>
+    <hr>
+    <h1>Task no 2:Find if a given number is even or odd.</h1>
+    <p id="task2"></p>
+    <script>
+        let num2 = 4;
+        let result2 = "";
+        if (num2 % 2 == 0) {
+            result2 = `the given number of ${num} is even`;
+        }
+        else {
+            result2 = `the given number of ${num} is odd`;
+
+        }
+        document.getElementById("task2").innerText = result2;
+    </script>
+    <hr>
+    <h1>Task no 3: Check if a person is eligible to vote based on age.</h1>
+    <script>
+        let age = 19;
+        if (age < 18) {
+            document.write(`The person age  ${age} is not completed, no eligible to vote`);
+        }
+        else {
+            document.write(`The person age  ${age} is completed,  so eligible to vote`);
+
+        }
+    </script>
+    <hr>
+    <h1>Task no 4:Compare two numbers and print the greater one.</h1>
+    <script>
+        let num01 = 45;
+        let num02 = 30;
+        document.write(`The givem number 1 is ${num01} <br>`)
+        document.write(`The givem number 2 is ${num02} <br>`)
+        let result4 = Math.max(num01, num02);
+        document.write("Greater Number: " + result4);
+    </script>
+    <hr>
+    <h1>Task no 5:Check whether a year is a leap year.</h1>
+    <script>
+        let year = 2024;
+
+        if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+            document.write(year + " is a Leap Year");
+        } else {
+            document.write(year + " is not a Leap Year");
+        }
+
+    </script>
+    <hr>
+    <h1>Task no 6:Validate username length (minimum 5 characters).</h1>
+    <input type="text" id="username" placeholder="Type username here...">
+    <p id="error"></p>
+    <script>
+        let usernameInput = document.getElementById("username");
+        let msg = document.getElementById("error");
+        usernameInput.addEventListener("input", function () {
+            let input = usernameInput.value;
+
+            if (input.length < 5) {
+                msg.innerText = "Invalid username: Must be at least 5 characters";
+                msg.style.color = "red";
+            } else {
+                msg.innerText = "Username is valid";
+                msg.style.color = "green";
+            }
+        });
+    </script>
+    <hr>
+    <h1>Task no 7:Check if a given character is a vowel or consonant</h1>
+    <input type="text" id="charInput" maxlength="1" placeholder="Enter a letter">
+    <p id="resultDisplay"></p>
+
+    <script>
+        const inputField = document.getElementById("charInput");
+        const display = document.getElementById("resultDisplay");
+
+        inputField.addEventListener("input", function () {
+            let char = inputField.value.toLowerCase();
+            const vowels = ['a', 'e', 'i', 'o', 'u'];
+
+            if (char === "") {
+                display.innerText = "";
+            } else if (!/[a-z]/.test(char)) {
+                display.innerText = "Please enter an alphabet letter.";
+                display.style.color = "orange";
+            } else if (vowels.includes(char)) {
+                display.innerText = `${inputField.value} is a Vowel`;
+                display.style.color = "green";
+            } else {
+                display.innerText = `${inputField.value} is a Consonant`;
+                display.style.color = "blue";
+            }
+        });
+    </script>
+    <hr>
+    <h1>Task no 8: Print grade based on marks using conditions</h1>
+    <input type="number" id="marksInput" placeholder="Enter marks">
+    <p id="gradeDisplay"></p>
+
+    <script>
+        const marksInput = document.getElementById("marksInput");
+        const gradeDisplay = document.getElementById("gradeDisplay");
+
+        marksInput.addEventListener("input", function () {
+            let marks = parseFloat(marksInput.value);
+            let grade = "";
+            let color = "black";
+
+            if (isNaN(marks) || marks < 0 || marks > 100) {
+                grade = "Please enter marks between 0 and 100";
+                color = "red";
+            } else if (marks >= 91) {
+                grade = "Grade: A1 (Outstanding)";
+                color = "green";
+            } else if (marks >= 81) {
+                grade = "Grade: A2 (Excellent)";
+                color = "blue";
+            } else if (marks >= 71) {
+                grade = "Grade: B1 (Very Good)";
+                color = "darkblue";
+            } else if (marks >= 61) {
+                grade = "Grade: B2 (Good)";
+                color = "teal";
+            } else if (marks >= 51) {
+                grade = "Grade: C1 (Above Average)";
+                color = "brown";
+            } else if (marks >= 33) {
+                grade = "Grade: D (Pass)";
+                color = "orange";
+            } else {
+                grade = "Grade: E (Needs Improvement/Fail)";
+                color = "red";
+            }
+
+            gradeDisplay.innerText = grade;
+            gradeDisplay.style.color = color;
+        });
+    </script>
+    <hr>
+    <h1>Task no 9:Check if a number is divisible by both 3 and 5.</h1>
+    <input type="number" id="num9" placeholder="Enter a number">
+    <p id="result9"></p>
+
+    <script>
+        const input9 = document.getElementById("num9");
+        const result9 = document.getElementById("result9");
+        input9.addEventListener("input", function () {
+            let num9 = parseInt(input9.value);
+            if (num9 % 3 === 0 && num9 % 5 === 0) {
+                result9.innerText = num9 + " is divisible by both 3 and 5";
+                result9.style.color = "green";
+            } else {
+                result9.innerText = num9 + " is not divisible by both 3 and 5";
+                result9.style.color = "red";
+            }
+        })
+    </script>
+    <hr>
+    <h1>Task no 10: Display "AM" or "PM" based on hour value.</h1>
+    <input type="number" id="hourInput" oninput="checkPeriod()" placeholder="Enter hour...">
+    <p id="result10"></p>
+    <script>
+        function checkPeriod() {
+            const hour = document.getElementById("hourInput").value;
+            const msg10 = document.getElementById("result10");
+            if (hour >= 12) {
+                msg10.innerText = "It is PM";
+                msg10.style.color = "blue";
+            } else {
+                msg10.innerText = "It is AM";
+                msg10.style.color = "green";
+            }
+        }
+    </script>
+    <hr>
+    <h1>Task no 11:Print numbers from 1 to 10 using a loop.</h1>
+    <div id="loop"></div>
+    <script>
+        let task11 = document.getElementById("loop")
+        let result11 = "";
+        for (let i = 1; i <= 10; i++) {
+            result11 += i + "<br>";
+        }
+        task11.innerHTML = result11;
+    </script>
+    <hr>
+    <h1>Task no 12:Print all even numbers between 1 and 50.</h1>
+    <div id="even"></div>
+    <script>
+        let task12 = document.getElementById("even");
+        result12 = "";
+        for (j = 2; j <= 50; j += 2) {
+            result12 += j + " "
+        }
+        task12.innerText = result12;
+    </script>
+    <hr>
+    <h1>Task no 13: Calculate the sum of numbers from 1 to n</h1>
+    <script>
+        let n = 6;
+        let sum = 0;
+        for (let i = 1; i <= n; i++) {
+            sum += i;
+        };
+        document.write("The sum of " + n + " is " + sum);
+    </script>
+    <hr>
+    <h1>Task no 14: Print multiplication table of a given number.</h1>
+    <script>
+        function printTable(n, i = 1) {
+            if (i > 10) return;
+            document.write(`${n} * ${i} = ${n * i}<br>`);
+            printTable(n, i + 1);
+        }
+        printTable(5);
+    </script>
+    <hr>
+    <h1>Task no 15: Reverse a number using a loop.</h1>
+    <script>
+        function reverseFunction(num, reversed = 0) {
+            if (num === 0) {
+                return reversed;
+            }
+            return reverseFunction(Math.floor(num / 10),
+                reversed * 10 + num % 10);
+        }
+
+        const num15 = 987654321;
+        const result15 = reverseFunction(num15);
+        document.write("The given number is" + result15 + "<br>")
+        document.write("The Reversed number is " + num15);
+    </script>
+    <hr>
+    <h1>Task no 16.Count digits in a given number.</h1>
+    <div id="digit"></div>
+    <p id="result16"></p>
+
+    <script>
+        const num16 = 987654;
+
+        const digitCount = Math.abs(num16).toString().length;
+        document.getElementById("digit").innerText = "Given number is  " + num16;
+        document.getElementById("result16").innerText = "Total Digits: " + digitCount;
+    </script>
+    <hr>
+    <h1>Task no 17:Print all elements of an array using a loop.</h1>
+    <div id="arrayDisplay"></div>
+
+    <script>
+        const fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+        const display17 = document.getElementById("arrayDisplay");
+        let content = "";
+
+        for (let i = 0; i < fruits.length; i++) {
+            content += fruits[i] + "<br>";
+        }
+
+        display17.innerHTML = content;
+    </script>
+    <hr>
+    <h1>Task no 18: Find factorial of a number using a loop.</h1>
+    <div id="task18"></div>
+    <script>
+        const n18 = 5;
+        let fact = 1;
+        for (let i = 1; i <= n18; i++) {
+            fact *= i;
+        }
+        task18.innerText = `The factorial of ${n18} is: ${fact}`;
+    </script>
+    <hr>
+    <h1>Task no 19:Print Fibonacci series up to n terms.</h1>
+    <div id="fibDisplay"></div>
+
+    <script>
+        const n19 = 10;
+        const display19 = document.getElementById("fibDisplay");
+
+        let n1 = 0, n2 = 1, nextTerm;
+        let series = "";
+
+        for (let i = 1; i <= n19; i++) {
+            series += n1 + (i < n19 ? ", " : "");
+
+            nextTerm = n1 + n2;
+            n1 = n2;
+            n2 = nextTerm;
+        }
+
+        display19.innerText = series;
+    </script>
+    <hr>
+    <h1>Task no 20:Find the largest number in an array using a loop. </h1>
+    <b id="header">Finding Largest Number...</b>
+    <p id="result"></p>
+
+    <script>
+        // 1. Define the array
+        const numbers = [22, 25, 40, 100, 80, 60];
+        let max = numbers[0];
+        for (let i = 1; i < numbers.length; i++) {
+            if (numbers[i] > max) {
+                max = numbers[i];
+            }
+        }
+
+        document.getElementById("header").innerText = "Array: [" + numbers.join(", ") + "]";
+        document.getElementById("result").innerText = "The largest number is: " + max;
+    </script>
+    <hr>
+    <h1>Task no 21: Find the length of a given string.</h1>
+    <b id="text"></b>
+    <p id="stringResult"></p>
+
+    <script>
+        const text = "Hello 2025!";
+
+        const strLength = text.length;
+        document.getElementById("text").innerText = "The given String : " + text;
+        document.getElementById("stringResult").innerText = "Length: " + strLength;
+    </script>
+    <hr>
+    <h1>Task no 22: Convert a string to uppercase.</h1>
+    <p id="text22"></p>
+    <p id="task22"></p>
+    <script>
+        let text22 = "bye 2025!"
+        let result22 = text22.toUpperCase();
+        document.getElementById("text22").innerText = "The given String : " + text22;
+        document.getElementById("task22").innerText = result22;
+    </script>
+    <hr>
+    <h1>Task no 23: Check whether a string contains the word "JavaScript"</h1>
+    <p id="text23"></p>
+    <p id="task23"></p>
+    <script>
+        let text23 = "I am learning JavaScript!";
+        let result23 = text23.includes("JavaScript");
+        document.getElementById("text23").innerText = "The given String : " + text23;
+        document.getElementById("task23").innerHTML = result23;
+    </script>
+    <hr>
+    <h1>Task no 24: Reverse a given string.</h1>
+    <div id="str"></div>
+    <p id="reversedText"></p>
+
+    <script>
+        const str = "Hello 2025";
+        const reversed = str.split("").reverse().join("");
+        document.getElementById("str").innerText = "the string: " + str;
+        document.getElementById("reversedText").innerText = "Reversed: " + reversed;
+    </script>
+    <hr>
+    <h1>Task no 25:Count number of vowels in a string.</h1>
+    <div id="text25"></div>
+    <p id="vowelResult"></p>
+
+    <script>
+        const text25 = "Learning JavaScript in 2025";
+        const vowels = "aeiouAEIOU";
+        let count = 0;
+        for (let char of text25) {
+            if (vowels.includes(char)) {
+                count++;
+            }
+        }
+        document.getElementById("text25").innerText = "the string: " + text25;
+        document.getElementById("vowelResult").innerText = "Vowel Count: " + count;
+    </script>
+    <hr>
+    <h1>Task no 26:Replace all spaces in a string with hyphens.</h1>
+    <div id="text26"></div>
+    <div id="output26"></div>
+    <script>
+        const text26 = "Hello World";
+        const result26 = text26.replaceAll(" ", "-");
+        document.getElementById("text26").innerText = text26;
+        document.getElementById("output26").innerText = result26;
+    </script>
+    <hr>
+    <h1>Task no 27: Check if a string is a palindrome.</h1>
+    <p id="palindromeResult"></p>
+
+    <script>
+        const str1 = "Race Car";
+        const cleanStr = str1.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+        const reversedStr = [...cleanStr].reverse().join("");
+
+        const isPalindrome = cleanStr === reversedStr;
+        document.getElementById("palindromeResult").innerText =
+            `"${str1}" is a palindrome: ${isPalindrome}`;
+    </script>
+    <hr>
+    <h1>Task no 28:Extract first 5 characters from a string.</h1>
+    <div id="text28"></div>
+    <p id="output28"></p>
+
+    <script>
+        const text28 = "JavaScript is powerful";
+
+        const result28 = text28.slice(0, 5);
+        document.getElementById("text28").innerText = "Given String: " + text28;
+        document.getElementById("output28").innerText = "Result: " + result28;
+    </script>
+    <hr>
+    <h1>Task no 29: Remove extra spaces from a string.</h1>
+    <pre><p id="demo1"></p></pre>
+    <pre><p id="demo2"></p></pre>
+
+    <script>
+        let text29 = "     Hello World!     ";
+        let result29 = text29.trim();
+
+        document.getElementById("demo1").innerHTML = text29;
+        document.getElementById("demo2").innerHTML = result29;
+    </script>
+    <hr>
+    <h1>Task no 30:Find the index of a specific character in a string.</h1>
+
+
+    <script>
+        let index = text29.indexOf("l");
+        document.write("the string is "+text29+"<br>")
+        document.write(" the index of letter 'l' is " +index);
+    </script>
+    <hr>
+
+
+
+
+
+</body>
+
+
+</html>

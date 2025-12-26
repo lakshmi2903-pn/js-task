@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Task no 31: Add a new element to the end of an array.</h1>
+    <div id="frits"></div>
+    <p id="task31"></p>
+    <script>
+        const fruits = ["Banana", "Orange", "Apple", "Mango"];
+        document.getElementById("frits").innerHTML = "Array: " + fruits;
+        fruits.push("Kiwi");
+
+        document.getElementById("task31").innerHTML = "Adding Array : " + fruits;
+    </script>
+    <hr>
+    <h1>Task no 32:Remove the first element from an array.</h1>
+    <div id="frits1"></div>
+    <p id="task32"></p>
+    <script>
+        document.getElementById("frits1").innerHTML = "Array: " + fruits;
+        fruits.pop();
+
+        document.getElementById("task32").innerHTML = "Remove Array : " + fruits;
+    </script>
+    <hr>
+    <h1>Task no 33:Find the length of an array.</h1>
+    <div id="frits2"></div>
+    <div id="count"></div>
+    <script>
+        document.getElementById("frits2").innerHTML = "Array: " + fruits;
+        const count = fruits.length;
+        document.getElementById("count").innerHTML = "Lenght of  Array : " + count;
+    </script>
+    <hr>
+    <h1>Task no 34:Check if an element exists in an array. </h1>
+    <div id="frits3"></div>
+    <div id="task34"></div>
+    <script>
+        document.getElementById("frits3").innerHTML = "Array: " + fruits;
+        const exists = fruits.includes("Mango");
+        document.getElementById("task34").innerHTML = `Exits Element of <b>Mango</b>  : ` + exists;
+    </script>
+    <hr>
+    <h1>Task no 35: Sort an array of numbers in ascending order.</h1>
+    <div id="frits4"></div>
+    <div id="task35"></div>
+    <script>
+        document.getElementById("frits4").innerHTML = "Array: " + fruits;
+        const sort = fruits.sort();
+        document.getElementById("task35").innerHTML = "Sort of Array is : " + sort;
+    </script>
+    <hr>
+    <h1>Task no 36: Reverse an array.</h1>
+    <div id="frits5"></div>
+    <div id="task36"></div>
+    <script>
+        document.getElementById("frits5").innerHTML = "Array: " + fruits;
+        const rev = fruits.reverse();
+        document.getElementById("task36").innerHTML = "Reverse of Array  : " + rev;
+    </script>
+    <hr>
+    <h1>Task no 37: Find the sum of all elements in an array.</h1>
+    <div id="number"></div>
+    <div id="result"></div>
+    <script>
+        const numbers = [10, 20, 30, 40, 50];
+
+        const sum = numbers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+        document.getElementById("number").innerText = "the given numbers: " + numbers
+        document.getElementById('result').textContent = `Total Sum: ${sum}`;
+    </script>
+    <hr>
+    <h1>Task no 38: Find the smallest number in an array.</h1>
+    <div id="num38"></div>
+    <div id="task38"></div>
+    <script>
+        const num38 = [10, 5, 2, 8, 3];
+        let smallest = num38[0];
+
+        for (let i = 1; i < num38.length; i++) {
+            if (num38[i] < smallest) {
+                smallest = num38[i];
+            }
+        }
+        document.getElementById("num38").innerText = "the given numbers: " + num38
+        document.getElementById('task38').textContent = `Smallest number: ${smallest}`;
+    </script>
+    <hr>
+    <h1>Task no 39: Merge two arrays into one.</h1>
+    <div id="n1"></div>
+    <div id="n2"></div>
+    <div id="task39"></div>
+    <script>
+        const merged = [...numbers, ...num38];
+        document.getElementById("n1").innerText = "The Value of Array 1 : " + numbers;
+        document.getElementById("n2").innerText = "The Value of Array 2 : " + num38;
+        document.getElementById("task39").innerText = "The Merged Two Arrays: " + merged;
+    </script>
+    <hr>
+    <h1>Task no 40: Remove duplicate values from an array.</h1>
+    <div id="n01"></div>
+    <div id="n02"></div>
+    <div id="task40"></div>
+    <script>
+        const arr = [10, 20, 30, 10, 20, 40, 59, 40];
+        const uniqueNumbers = [...new Set(arr)];
+        document.getElementById("n01").innerText = "The Value of Array  : " + arr;
+        document.getElementById("task40").innerText = "The Duplicated Arrays: " + uniqueNumbers;
+    </script>
+    <hr>
+    <h1>Task no 41: Store a username in localStorage.</h1>
+    <script>
+        const storedUsername = localStorage.getItem('username');
+
+        if (storedUsername) {
+            document.write('Welcome back, ' + storedUsername);
+        } else {
+            document.write('No username found in localStorage.');
+        }
+    </script>
+    <hr>
+    <h1>Task no 42:Retrieve and display data from localStorage.</h1>
+    <p>Welcome back, <span id="user-display">Guest</span>!</p>
+    <script>
+        const savedName = localStorage.getItem('username');
+
+        const displayElement = document.getElementById('user-display');
+
+        if (savedName) {
+            displayElement.textContent = savedName;
+        }
+    </script>
+    <hr>
+
+
+    <h1>Task no 43: Remove a specific item from localStorage.</h1>
+    <p>Current User: <span id="display"></span></p>
+
+    <script>
+        const keyToRemove = 'username';
+        localStorage.removeItem(keyToRemove);
+
+        const displayElement1 = document.getElementById('display');
+        displayElement.textContent = "No user logged in";
+
+        document.write(`${keyToRemove} has been removed.`);
+    </script>
+    <hr>
+    <h1>Task no 44:Clear all data from sessionStorage</h1>
+
+    <button id="clearBtn">Clear Session Storage</button>
+    <p>Status: <span id="status">Data is present</span></p>
+
+    <script>
+        const clearButton = document.getElementById('clearBtn');
+        const statusText = document.getElementById('status');
+
+        clearButton.addEventListener('click', () => {
+            sessionStorage.clear();
+
+            statusText.textContent = "All session data cleared!";
+            statusText.style.color = "red";
+
+            console.log("sessionStorage is now empty.");
+        });
+    </script>
+    <hr>
+    <h1>Task no 45:Store an array in localStorage using JSON.</h1>
+    <p>The following array has been saved to LocalStorage:</p>
+    <div id="output" style="font-weight: bold; color: blue;"></div>
+
+    <script>
+        const myData = ["JavaScript", "Python", "C++", "Java"];
+
+        localStorage.setItem('programmingLanguages', JSON.stringify(myData));
+
+        const storedData = localStorage.getItem('programmingLanguages');
+        const parsedArray = JSON.parse(storedData);
+
+        const displayElement2 = document.getElementById('output');
+        displayElement2.textContent = parsedArray.join(" | ");
+
+        console.log("Array successfully stored and retrieved:", parsedArray);
+    </script>
+    <hr>
+    <h1>Task no 46: Convert a JSON string back to JavaScript object.</h1>
+
+
+    <h1>User Profile</h1>
+    <div id="user-card" style="border: 1px solid #ccc; padding: 15px; width: 200px;">
+        <p><strong>Name:</strong> <span id="userName"></span></p>
+        <p><strong>Role:</strong> <span id="userRole"></span></p>
+        <p><strong>Status:</strong> <span id="userStatus"></span></p>
+    </div>
+
+    <script>
+        const jsonString = '{"name": "Alice", "role": "Developer", "isActive": true}';
+
+        try {
+            const userObj = JSON.parse(jsonString);
+
+            document.getElementById('userName').textContent = userObj.name;
+            document.getElementById('userRole').textContent = userObj.role;
+
+            document.getElementById('userStatus').textContent = userObj.isActive ? "Active" : "Inactive";
+
+        } catch (error) {
+            console.error("Error parsing JSON:", error);
+            document.body.innerHTML += "<p style='color:red;'>Failed to load user data.</p>";
+        }
+    </script>
+    <hr>
+    <h1>Task no 47:Convert a JSON string back to JavaScript object.</h1>
+    <div id="res"></div>
+    <div id="status-box"></div>
+    <script>
+        const response = '{"status": "Success", "code": 200}';
+        const result = JSON.parse(response);
+        document.getElementById("res").innerText = response;
+        document.getElementById('status-box').textContent = result.status;
+    </script>
+    <hr>
+    <h1>Task no 48: Access a specific value from a JSON object.</h1>
+    <script>
+        const user = {
+            name: "Alice",
+            "favorite color": "Blue",
+            "123": "a number key"
+        };
+
+        const userName = user.name;
+        const key = "role";
+        const favColor = user["favorite color"];
+        const numberKey = user["123"];
+
+        document.write("User Name: " + userName + "<br>");
+        document.write("Favorite Color: " + favColor + "<br>");
+        document.write("Key 123 Value: " + numberKey + "<br>");
+        document.write("Role (using variable 'key'): " + user[key] + "<br>");
+
+        document.write("<br>");
+        document.write("Full Object as String: " + JSON.stringify(user));
+    </script>
+<hr>
+<h1>Task no 49: Handle a division by zero error using try-catch.</h1>
+<h1>Handle Division by Zero with try-catch</h1>
+<button onclick="performCalculation(10, 2)">Divide 10 by 2</button>
+<button onclick="performCalculation(10, 0)">Divide 10 by 0</button>
+
+<p id="result">Result: </p>
+<p id="error-message" style="color: red;"></p>
+<script>
+function safeDivide(numerator, denominator) {
+    if (denominator === 0) {
+        throw new Error("Cannot divide by zero.");
+    }
+    return numerator / denominator;
+}
+
+const resultElement = document.getElementById('result');
+const errorElement = document.getElementById('error-message');
+
+function performCalculation(a, b) {
+    try {
+        const result = safeDivide(a, b);
+        resultElement.textContent = `Result: ${result}`;
+        errorElement.textContent = ''; 
+    } catch (error) {
+        resultElement.textContent = 'Result: N/A';
+        errorElement.textContent = `Error: ${error.message}`;
+    }
+}
+
+</script>
+<hr>
+  <h1>Task no 50: Display an error message.</h1>
+    
+    <input type="text" id="userInput" placeholder="Enter something">
+    <button onclick="checkInput()">Check</button>
+    
+    <p id="statusMessage"></p>
+
+    <script>
+        function checkInput() {
+            const userInputElement = document.getElementById('userInput');
+            const messageElement = document.getElementById('statusMessage');
+            const inputValue = userInputElement.value.trim();
+
+            if (inputValue === '') {
+                messageElement.textContent = 'Error: Input cannot be empty.';
+                messageElement.style.color = 'red';
+            } else {
+                messageElement.textContent = 'Success! Input accepted.';
+                messageElement.style.color = 'green';
+            }
+        }
+    </script>
+
+</body>
+
+
+</html>
